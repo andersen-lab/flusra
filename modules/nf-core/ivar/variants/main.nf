@@ -1,6 +1,6 @@
 process IVAR_VARIANTS {
     tag "$sra - $referenceGene"
-    label 'process_medium'
+    label 'process_low'
 
     conda "${moduleDir}/environment.yml"
 

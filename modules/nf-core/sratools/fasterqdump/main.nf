@@ -1,6 +1,6 @@
 process SRATOOLS_FASTERQDUMP {
     tag "$sra"
-    label 'process_medium'
+    label 'process_single'
 
     conda "${moduleDir}/environment.yml"
 

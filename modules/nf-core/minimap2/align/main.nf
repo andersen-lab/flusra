@@ -1,6 +1,6 @@
 process MINIMAP2_ALIGN {
     tag "$sra"
-    label 'process_high'
+    label 'process_low'
 
     conda "${moduleDir}/environment.yml"
 

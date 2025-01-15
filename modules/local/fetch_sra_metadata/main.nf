@@ -1,6 +1,6 @@
 process FETCH_SRA_METADATA {
     tag "Fetch SRA metadata"
-    label "process_medium"
+    label "process_single"
 
     conda "${moduleDir}/environment.yml"
 
