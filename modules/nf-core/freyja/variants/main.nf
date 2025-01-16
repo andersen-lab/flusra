@@ -1,6 +1,6 @@
 process FREYJA_VARIANTS {
     tag "$sra"
-    label 'process_medium'
+    label 'process_low'
 
     conda "${moduleDir}/environment.yml"
 
