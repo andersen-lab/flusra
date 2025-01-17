@@ -1,6 +1,6 @@
 process FREYJA_DEMIX {
     tag "$sra"
-    label 'process_high process_low_memory'
+    label 'process_high', 'process_low_memory'
 
     conda "${moduleDir}/environment.yml"
 
