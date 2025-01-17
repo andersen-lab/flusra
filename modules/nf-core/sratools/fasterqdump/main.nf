@@ -22,4 +22,14 @@ process SRATOOLS_FASTERQDUMP {
         sratools: \$(fasterq-dump --version 2>&1 | grep -Eo '[0-9.]+')
     END_VERSIONS
     """
+
+    stub:
+    """
+    touch ${sra}.fastq
+
+    cat <<-END_VERSIONS > versions.yml
+    "${task.process}":
+        sratools: \$(fasterq-dump --version 2>&1 | grep -Eo '[0-9.]+')
+    END_VERSIONS
+    """
 }
