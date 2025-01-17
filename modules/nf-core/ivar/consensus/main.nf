@@ -1,6 +1,6 @@
 process IVAR_CONSENSUS {
     tag "$sra - $referenceGene"
-    label 'process_low'
+    label 'process_medium'
 
     conda "${moduleDir}/environment.yml"
 
