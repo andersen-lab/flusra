@@ -17,8 +17,7 @@ workflow FLUSRA {
         samples_ch.join(
             fastq_ch,
             by: 1,
-            failOnDuplicate: true,
-            failOnMismatch: true
+            failOnDuplicate: true
         ).map { sra, meta, reads -> 
             tuple(meta, reads)
         }.set { reads_ch }
