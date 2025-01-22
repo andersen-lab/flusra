@@ -260,8 +260,6 @@ def main():
         
         # Save updated metadata
         combined_metadata.to_csv(args.metadata.replace('.csv', '_updated.csv'), index=False)
-        # Save only the new SRA run IDs to a text file
-        new_sras['Run'].to_csv(args.metadata.replace('.csv', '_new.txt'), index=False, header=False)
         # Extract runs where 'isolation_source' contains "milk"
         new_sras['is_milk'] = new_sras['isolation_source'].str.contains('milk', case=False, na=False)
 
