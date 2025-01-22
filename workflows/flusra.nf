@@ -7,9 +7,6 @@ workflow FLUSRA {
     samples_ch
 
     main:
-
-    // samples_ch.view()
-
     if (params.fastq_dump_path) {
         // Allow for the user to provide the fastq files directly instead of fetching from SRA
         Channel.fromFilePairs("${params.fastq_dump_path}/*_{1,2}.fastq", flat: false)
