@@ -1,6 +1,6 @@
 process FREYJA_VARIANTS {
     tag "$meta.id"
-    label 'process_medium'
+    label 'process_high', 'process_low_memory'
 
     conda "${moduleDir}/environment.yml"
 

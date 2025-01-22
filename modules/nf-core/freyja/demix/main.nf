@@ -1,6 +1,6 @@
 process FREYJA_DEMIX {
     tag "$meta.id"
-    label 'process_low'
+    label 'process_high', 'process_low_memory'
 
     conda "${moduleDir}/environment.yml"
 
