@@ -1,6 +1,6 @@
 process FASTP {
     tag "$meta.id"
-    label 'process_low' 'process_high_memory'
+    label 'process_low', 'process_high_memory'
 
     conda "${moduleDir}/environment.yml"
 
