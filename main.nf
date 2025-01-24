@@ -31,8 +31,6 @@ workflow {
                 }
                 .set { samples_ch }
 
-                samples_ch.view()
-
             FLUSRA(samples_ch)
         } else {
             log.info("No additional SRA accessions to process")

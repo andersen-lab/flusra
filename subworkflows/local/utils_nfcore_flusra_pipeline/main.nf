@@ -42,8 +42,6 @@ workflow PIPELINE_INITIALISATION {
         }
         .set { samples_to_process }
 
-        samples_to_process.collect.view()
-
     emit:
     samples_to_process = samples_to_process
 }
