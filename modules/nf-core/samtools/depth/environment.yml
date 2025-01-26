@@ -3,6 +3,6 @@ channels:
   - conda-forge
   - bioconda
 dependencies:
-  - bioconda::samtools=1.19.2
-  - bioconda::htslib=1.19.1
+  - bioconda::samtools=1.21
+  - bioconda::htslib=1.21
   
