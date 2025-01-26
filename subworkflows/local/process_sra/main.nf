@@ -1,4 +1,5 @@
 include { BWA_MEM                 } from '../../../modules/nf-core/bwa/mem/main'
+include { BWAMEM2_MEM             } from '../../../modules/nf-core/bwamem2/mem/main'
 include { IVAR_CONSENSUS          } from '../../../modules/nf-core/ivar/consensus/main'
 include { IVAR_VARIANTS           } from '../../../modules/nf-core/ivar/variants/main'
 include { SAMTOOLS_DEPTH          } from '../../../modules/nf-core/samtools/depth/main'
@@ -10,14 +11,14 @@ workflow PROCESS_SRA {
 	sra_samples_ch
 
 	main:
-    BWA_MEM(sra_samples_ch, params.reference)
+    BWAMEM2_MEM(sra_samples_ch, params.reference)
 
     // Generate a tuple of genes from the reference fasta file
 	Channel.from(readFastaHeaders(params.reference))
             .set { genes_ch }
 
     IVAR_CONSENSUS(
-        BWA_MEM.out.bam,
+        BWAMEM2_MEM.out.bam,
         genes_ch,
         params.reference,
         params.consensus_threshold,
@@ -25,12 +26,12 @@ workflow PROCESS_SRA {
     )
 
     SAMTOOLS_DEPTH(
-        BWA_MEM.out.bam,
+        BWAMEM2_MEM.out.bam,
         genes_ch,
         params.reference
     )
 
-    BWA_MEM.out.bam.combine(
+    BWAMEM2_MEM.out.bam.combine(
         genes_ch.map { header ->
             def gene = header.split("\\|")[0]
             [
