@@ -11,14 +11,14 @@ workflow PROCESS_SRA {
 	sra_samples_ch
 
 	main:
-    BWAMEM2_MEM(sra_samples_ch, params.reference)
+    BWA_MEM(sra_samples_ch, params.reference)
 
     // Generate a tuple of genes from the reference fasta file
 	Channel.from(readFastaHeaders(params.reference))
             .set { genes_ch }
 
     IVAR_CONSENSUS(
-        BWAMEM2_MEM.out.bam,
+        BWA_MEM.out.bam,
         genes_ch,
         params.reference,
         params.consensus_threshold,
@@ -26,12 +26,12 @@ workflow PROCESS_SRA {
     )
 
     SAMTOOLS_DEPTH(
-        BWAMEM2_MEM.out.bam,
+        BWA_MEM.out.bam,
         genes_ch,
         params.reference
     )
 
-    BWAMEM2_MEM.out.bam.combine(
+    BWA_MEM.out.bam.combine(
         genes_ch.map { header ->
             def gene = header.split("\\|")[0]
             [
