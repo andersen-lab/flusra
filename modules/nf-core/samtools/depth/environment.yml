@@ -5,4 +5,3 @@ channels:
 dependencies:
   - bioconda::samtools=1.21
   - bioconda::htslib=1.21
-  
