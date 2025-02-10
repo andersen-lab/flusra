@@ -18,7 +18,7 @@ process FREYJA_DEMIX {
     script:
     def autoadapt = demix_autoadapt ? "--autoadapt" : ""
     def depth_cutoff = demix_depthcutoff ? "--depthcutoff $demix_depthcutoff" : ""
-    def lineage_hierarchy = demix_lineage_hierarchy ? "--lineageyml $demix_lineage_hierarchy" : ""
+    def lineage_hierarchy = demix_lineage_hierarchy.name != "NO_FILE" ? "--lineageyml ${demix_lineage_hierarchy}" : ""
     """
     freyja demix \\
         $variant \\
