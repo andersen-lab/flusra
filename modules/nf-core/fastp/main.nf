@@ -38,6 +38,8 @@ process FASTP {
         """
         fastp \\
             -i ${reads[0]} \\
+            --average_qual 10 \\
+            --disable_adapter_trimming \\
             --thread ${task.cpus} \\
             ${args.join(' ')} \\
             -o trimmed_${meta.id}.fastq
