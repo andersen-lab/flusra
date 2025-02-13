@@ -1,6 +1,6 @@
 process FASTP {
     tag "$meta.id"
-    label 'process_low', 'process_high_memory'
+    label 'process_medium', 'process_high_memory'
 
     conda "${moduleDir}/environment.yml"
 
@@ -24,6 +24,7 @@ process FASTP {
         fastp \\
             -i ${reads[0]} \\
             -I ${reads[1]} \\
+            --thread ${task.cpus} \\
             ${args.join(' ')} \\
             -o trimmed_${meta.id}_1.fastq \\
             -O trimmed_${meta.id}_2.fastq
@@ -37,6 +38,7 @@ process FASTP {
         """
         fastp \\
             -i ${reads[0]} \\
+            --thread ${task.cpus} \\
             ${args.join(' ')} \\
             -o trimmed_${meta.id}.fastq
 
