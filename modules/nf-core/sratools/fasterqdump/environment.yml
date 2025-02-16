@@ -3,4 +3,4 @@ channels:
   - conda-forge
   - bioconda
 dependencies:
-  - bioconda::sra-tools=3.1.0
+  - bioconda::sra-tools=3.2.0
