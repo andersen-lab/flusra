@@ -16,7 +16,7 @@ process FREYJA_DEMIX {
     path  "versions.yml", emit: versions
 
     when:
-    !file(depth).isEmpty()
+    depth.size() > 0
 
     script:
     def autoadapt = demix_autoadapt ? "--autoadapt" : ""
