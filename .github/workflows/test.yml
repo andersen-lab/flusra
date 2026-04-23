@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@v5
       - name: Cache envs
         id: cache-envs
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             ${{ env.NXF_WORK }}/conda
